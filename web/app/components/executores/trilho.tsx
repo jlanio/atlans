@@ -246,6 +246,9 @@ export function AgentUsersSection({ agentId }: { agentId: string }) {
   const [email, setEmail]         = useState("")
   const [searching, setSearching] = useState(false)
   const [results, setResults]     = useState<{ id_hash: string; username: string; email: string }[]>([])
+  // Whether a search has completed for the current term — without it the
+  // screen could not tell "nothing found" apart from "not searched yet".
+  const [searched, setSearched]   = useState(false)
   const [assigning, setAssigning] = useState(false)
   const [removingId, setRemovingId] = useState<string | null>(null)
 
@@ -258,13 +261,25 @@ export function AgentUsersSection({ agentId }: { agentId: string }) {
 
   useEffect(() => { if (aberto) loadUsers() }, [aberto, loadUsers])
 
+  // This section is admin-only, so it searches through the admin user list
+  // (substring on username or e-mail, active users only). It used to call
+  // /workspaces/users/search, which after SEG-06 only resolves an EXACT e-mail
+  // and excludes the searcher: typing part of a name or e-mail returned an
+  // empty list in silence, and the admin could never find themselves.
   async function handleSearch() {
-    if (email.length < 3) return
+    const termo = email.trim()
+    if (termo.length < 3) return
     setSearching(true)
     setResults([])
-    const res = await GisFlowService.searchUsersByEmail(email)
-    if (res.data) setResults(res.data)
+    setSearched(false)
+    const res = await GisFlowService.getAdminUsers({ search: termo, status: "active", limit: 10 })
     setSearching(false)
+    if (res.error || !res.data) {
+      createToast.error(res.error?.message ?? "Erro ao buscar usuários.")
+      return
+    }
+    setResults(res.data.items.map(u => ({ id_hash: u.id_hash, username: u.username, email: u.email })))
+    setSearched(true)
   }
 
   async function handleAssign(userId: string, username: string) {
@@ -272,7 +287,7 @@ export function AgentUsersSection({ agentId }: { agentId: string }) {
     const res = await GisFlowService.assignAgentToUser(agentId, userId)
     setAssigning(false)
     if (res.error) {
-      createToast.error("Erro ao atribuir executor.")
+      createToast.error(res.error.message ?? "Erro ao atribuir executor.")
     } else {
       createToast.success(`Executor atribuído a ${username}.`)
       setEmail("")
@@ -342,16 +357,20 @@ export function AgentUsersSection({ agentId }: { agentId: string }) {
       {aberto && (
         <div className="flex gap-2">
           <Input
-            placeholder="Buscar usuário por e-mail…"
+            placeholder="Buscar usuário por nome ou e-mail…"
             value={email}
-            onChange={e => { setEmail(e.target.value); setResults([]) }}
+            onChange={e => { setEmail(e.target.value); setResults([]); setSearched(false) }}
             onKeyDown={e => e.key === "Enter" && handleSearch()}
             className="h-8 text-xs max-md:h-10"
           />
-          <Button size="sm" variant="outline" onClick={handleSearch} disabled={searching || email.length < 3} className="h-8 shrink-0 px-2 max-md:h-10 max-md:w-10" aria-label="Buscar usuário">
+          <Button size="sm" variant="outline" onClick={handleSearch} disabled={searching || email.trim().length < 3} className="h-8 shrink-0 px-2 max-md:h-10 max-md:w-10" aria-label="Buscar usuário">
             <TbSearch size={14} aria-hidden="true" />
           </Button>
         </div>
+      )}
+
+      {aberto && searched && results.length === 0 && (
+        <div className="text-xs italic text-muted-foreground">Nenhum usuário ativo encontrado.</div>
       )}
 
       {aberto && results.length > 0 && (
