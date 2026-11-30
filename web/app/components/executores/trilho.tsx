@@ -287,7 +287,7 @@ export function AgentUsersSection({ agentId }: { agentId: string }) {
     const res = await GisFlowService.assignAgentToUser(agentId, userId)
     setAssigning(false)
     if (res.error) {
-      createToast.error("Erro ao atribuir executor.")
+      createToast.error(res.error.message ?? "Erro ao atribuir executor.")
     } else {
       createToast.success(`Executor atribuído a ${username}.`)
       setEmail("")
