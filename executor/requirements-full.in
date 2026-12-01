@@ -46,7 +46,7 @@ numpy==2.5.4
 pandas==2.3.3
 # Used by flow/executor/spill.py, pin.py and the GeoParquet nodes. Same
 # version in requirements.in.
-pyarrow==25.0.1
+pyarrow==26.0.0
 
 # ── Image map — flow/nodes/outputs/carta_imagem.py ───────────────────────────
 # Renders the image map (PNG/JPG/PDF) on the executor. Agg and PDF backends are

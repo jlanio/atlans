@@ -37,7 +37,7 @@ pyproj==3.8.0
 # Used by flow/executor/spill.py, pin.py and by the GeoParquet nodes (pandas'
 # and geopandas' to_parquet/read_parquet). It used to come along with
 # streamlit, which was removed; same version in executor/requirements-full.in.
-pyarrow==25.0.1
+pyarrow==26.0.0
 # Image map (flow/nodes/outputs/carta_imagem.py): renders PNG/JPG/PDF on the
 # executor. The 3.10.x line was the last one that ran on Python 3.10 (the runtime
 # until the switch to 3.12); moving to a newer line is its own PR. Brings pillow,
