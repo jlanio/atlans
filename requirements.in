@@ -13,11 +13,11 @@
 # updates reviewed in a PR, instead of surprise transitive patches.
 
 uvicorn[standard]==0.54.0
-fastapi==0.143.5
-websockets==17.2
-python-multipart==0.0.32
-pydantic==2.14.1
-sqlalchemy[asyncio]==2.1.5
+fastapi==0.163.1
+websockets==17.4
+python-multipart==0.0.34
+pydantic==2.14.3
+sqlalchemy[asyncio]==2.1.9
 asyncpg==0.32.0
 psycopg2-binary==2.9.13
 python-dotenv==1.2.4
@@ -46,7 +46,7 @@ pyarrow==25.0.1
 matplotlib==3.11.2
 redis==8.1.0
 croniter==6.2.4
-cachetools==7.2.3
+cachetools==7.3.2
 slowapi==0.1.10
 # slowapi's counting backend. Pinned because `RATE_LIMIT_STORAGE_URI`
 # (app/core/rate_limiter.py) now builds its Redis storage.
@@ -63,7 +63,7 @@ watchdog==6.0.0
 cryptography==50.0.2
 Jinja2==3.1.6
 jsonschema==4.26.0
-geoalchemy2==0.20.0
+geoalchemy2==0.21.0
 
 # Auth JWT
 PyJWT==2.15.1
@@ -72,31 +72,31 @@ PyJWT==2.15.1
 # bcrypt versions 4 and 5 (which reject passwords over 72 bytes) work; the
 # tests/unit/test_hash_de_senha.py checks the real hash on each version.
 bcrypt==5.0.0
-pydantic[email]==2.14.1
+pydantic[email]==2.14.3
 
 # Geocodificacao
 geopy==2.5.0
 owslib==0.36.0
 
 # Testes
-pytest==9.1.1
-pytest-asyncio==1.4.0
+pytest==9.2.0
+pytest-asyncio==1.5.0
 aiosqlite==0.22.1
 python-dateutil==2.9.0.post0
 
 # MinIO/S3
-boto3==1.43.114
-alembic==1.20.0
+boto3==1.44.4
+alembic==1.20.1
 
 # Email — pin when installed in the prod image (currently >=2.0.0 in the local environment)
-resend==2.50.0
+resend==2.53.2
 
 # HTML sanitization (email body coming from the SendEmail node, via the executor).
 # nh3 is the binding for ammonia (Rust): a real allowlist, with an HTML parser.
 # Replaced a blacklist regex filter that could be bypassed by
 # reconstruction — "javjavascript:ascript:" became "javascript:" again after
 # the single removal pass. See tests/unit/test_email_html_sanitizer.py.
-nh3==0.3.7
+nh3==0.3.8
 
 # MCP — the official server SDK (docs/specs/mcp-server.md). The pin is checked
 # against the real package by tests/unit/test_mcp_sdk_contrato.py (identifiers,
@@ -106,10 +106,10 @@ mcp==2.2.0
 mcp-types==2.2.0
 httpx2==2.12.0
 httpcore2==2.12.0
-sse-starlette==3.5.0
+sse-starlette==3.7.0
 
 # Copilot — the model client (app/services/openrouter.py) talks to
 # OpenRouter over plain HTTP on the `httpx` already pinned above: no model
 # vendor SDK goes into the image.
-opentelemetry-api==1.45.1
-typing-inspection==0.4.4
+opentelemetry-api==1.45.2
+typing-inspection==0.4.5
