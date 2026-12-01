@@ -59,7 +59,7 @@ rich==15.0.0
 # exercised by the suite, so they must be here and not only in
 # executor/requirements-full.in: CI installs only the API lock.
 pathspec==1.1.1
-watchdog==6.0.0
+watchdog==7.0.0
 cryptography==50.0.2
 Jinja2==3.1.6
 jsonschema==4.26.0

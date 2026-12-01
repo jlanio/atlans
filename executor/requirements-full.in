@@ -77,7 +77,7 @@ python-dateutil==2.9.0.post0
 boto3==1.43.114
 
 # ── GeoSync — monitoramento e filtragem de arquivos ──────────────────────────
-watchdog==6.0.0
+watchdog==7.0.0
 pathspec==1.1.1
 
 # ── Cache e utilidades ───────────────────────────────────────────────────────
