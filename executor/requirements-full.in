@@ -19,8 +19,8 @@
 # (python scripts/travar_python.py).
 
 # ── Comunicacao ──────────────────────────────────────────────────────────────
-websockets==17.2
-httpx==0.28.1
+websockets==17.4
+httpx==0.29.0
 
 # ── Criptografia ─────────────────────────────────────────────────────────────
 cryptography==50.0.2
@@ -32,7 +32,7 @@ python-dotenv==1.2.4
 # geopandas 1.x uses pyogrio as the vector I/O engine (read_file/to_file),
 # including Shapefile. `fiona` was removed: it was a second copy of GDAL in the
 # bundle and there wasn't a single `import fiona` in the code.
-geopandas==1.2.0
+geopandas==1.2.1
 shapely==2.2.0
 pyproj==3.8.0
 pyogrio==0.13.0
@@ -63,8 +63,8 @@ geopy==2.5.0
 
 # ── Database — database_query / save_to_postgis nodes ────────────────────────
 asyncpg==0.32.0
-sqlalchemy==2.1.5
-geoalchemy2==0.20.0
+sqlalchemy==2.1.10
+geoalchemy2==0.21.0
 psycopg2-binary==2.9.13
 
 # ── Templates e expressoes — Jinja2Branch, ExpressionService ─────────────────
@@ -74,7 +74,7 @@ croniter==6.2.4
 python-dateutil==2.9.0.post0
 
 # ── Storage MinIO/S3 — upload de artefatos ───────────────────────────────────
-boto3==1.43.114
+boto3==1.45.3
 
 # ── GeoSync — monitoramento e filtragem de arquivos ──────────────────────────
 watchdog==6.0.0
@@ -83,7 +83,7 @@ pathspec==1.1.1
 # ── Cache e utilidades ───────────────────────────────────────────────────────
 cachetools==7.2.3
 psutil==7.2.2
-redis==8.1.0
+redis==8.2.1
 
 # ── Live dashboard in the terminal ───────────────────────────────────────────
 rich==15.0.0
